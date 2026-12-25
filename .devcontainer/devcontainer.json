@@ -1,0 +1,39 @@
+{
+  "name": "Teacup Dental cloud room",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/terraform:1": { "version": "1.17.3", "tflint": "none", "terragrunt": "none" },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "hostRequirements": { "cpus": 2 },
+  "containerEnv": { "TF_PLUGIN_CACHE_DIR": "/home/vscode/.terraform-plugins", "CHECKPOINT_DISABLE": "1" },
+  "onCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "python3 .desk/practice.py wake",
+  "postAttachCommand": "python3 .desk/practice.py desk",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "The Desk", "onAutoForward": "notify" },
+    "5000": { "label": "Practice cloud", "onAutoForward": "ignore" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "customizations": {
+    "vscode": {
+      "extensions": ["hashicorp.terraform"],
+      "settings": {
+        "terraform.languageServer.enable": false,
+        "workbench.startupEditor": "none",
+        "files.autoSave": "afterDelay",
+        "files.autoSaveDelay": 400,
+        "git.autofetch": true,
+        "editor.fontSize": 15,
+        "terminal.integrated.fontSize": 14,
+        "editor.minimap.enabled": false,
+        "chat.disableAIFeatures": true,
+        "files.exclude": {
+          "**/.terraform": true, "**/.terraform.lock.hcl": true, "**/terraform.tfstate*": true, "**/.terraform.tfstate.lock.info": true,
+          ".desk": true, ".practice": true, ".devcontainer": true, ".github": true, ".gitignore": true
+        }
+      }
+    }
+  }
+}

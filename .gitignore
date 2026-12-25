@@ -1,0 +1,6 @@
+.terraform/
+terraform.tfstate*
+.terraform.tfstate.lock.info
+.practice/
+__pycache__/
+.devcontainer/devcontainer-lock.json

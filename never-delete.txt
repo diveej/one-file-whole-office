@@ -1,0 +1,5 @@
+# THINGS A PULL REQUEST MAY NEVER DELETE
+# Write one name on each line. Copy the name from office.tf, like this:
+#   aws_vpc.network
+# If a pull request would delete something on this list, its check turns red.
+
